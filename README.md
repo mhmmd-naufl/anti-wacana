@@ -2,7 +2,18 @@
 
 Web app mobile-first untuk menentukan tanggal acara bersama (bukber, nongkrong, rapat kecil) di grup WhatsApp. Satu orang membuat event, share link, peserta tap tanggal yang cocok, hasil berupa heatmap + tanggal terbaik. Tanpa login.
 
-## Dokumen
+Status saat ini: backend skeleton lengkap (BE-1), belum ada database dev yang aktif. Lihat `docs/keputusan-teknis.md` untuk rancangan stack.
+
+## Struktur
+
+```
+/
+  apps/api            backend (Hono + Drizzle + Neon Postgres)
+  apps/web            frontend (belum dibuat; domain Haikal)
+  docs/               kontrak API, keputusan teknis
+```
+
+## Dokumen perencanaan (masih acuan utama)
 
 | File | Isi |
 | --- | --- |
@@ -44,9 +55,14 @@ Web app mobile-first untuk menentukan tanggal acara bersama (bukber, nongkrong, 
 
 ## Setup lokal
 
+### Backend (`apps/api`)
+
 ```bash
+cd apps/api
 cp .env.example .env
-# isi nilai sesuai environment
+# isi DATABASE_URL, ALLOWED_ORIGIN, APP_BASE_URL
+npm install
+npm run dev
 ```
 
 Lihat bagian environment di Working Agreement untuk daftar variabel.
