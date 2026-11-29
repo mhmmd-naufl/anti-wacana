@@ -1,3 +1,6 @@
+// LOAD .env FIRST — semua env var (DATABASE_URL, ALLOWED_ORIGIN, PORT, dsb.)
+// harus terisi sebelum modul lain membaca process.env.
+import "./env.js";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { corsMiddleware } from "./middleware/cors.js";

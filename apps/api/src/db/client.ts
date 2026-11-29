@@ -42,12 +42,11 @@ export const db: Db = new Proxy({} as Db, {
   },
 });
 
-/** Proxy `pool` — untuk operasi lifecycle (end, checkIn, dsb.). */
+/** Proxy `pool` — untuk operasi lifecycle (end, checkIn, query, dsb.). */
 export const pool: pg.Pool = new Proxy({} as pg.Pool, {
   get(_target, prop: string | symbol) {
-    const inst = getDb();
-    // Access pool through the same proxy mechanism
-    return (inst as unknown as Record<string | symbol, unknown>)[prop];
+    getDb(); // pastikan pool sudah di-init
+    return (_pool as unknown as Record<string | symbol, unknown>)[prop];
   },
 });
 
