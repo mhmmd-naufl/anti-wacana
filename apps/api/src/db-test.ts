@@ -1,4 +1,5 @@
-// Script test koneksi DB (sekali pakai, jalankan: npx tsx src/db-test.ts)
+// Script test koneksi DB + cek isi tabel (sekali pakai)
+// Jalankan: npx tsx src/db-test.ts
 import "./env.js";
 import { pool } from "./db/client.js";
 
@@ -11,8 +12,16 @@ try {
   const tables = await pool.query(
     "SELECT table_name FROM information_schema.tables WHERE table_schema='public' ORDER BY table_name",
   );
-  console.log("Tabel di schema public:");
+  console.log("\nTabel di schema public:");
   for (const row of tables.rows) console.log(" -", row.table_name);
+
+  console.log("\nJumlah baris per tabel:");
+  for (const row of tables.rows) {
+    const cnt = await pool.query(
+      `SELECT COUNT(*)::int AS n FROM public."${row.table_name}"`,
+    );
+    console.log(" -", row.table_name, "=", cnt.rows[0].n, "baris");
+  }
 
   process.exit(0);
 } catch (err) {
