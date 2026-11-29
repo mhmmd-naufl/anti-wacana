@@ -9,11 +9,11 @@ Dokumen ini adalah acuan implementasi frontend untuk anti-wacana, disusun dari o
 | No | Layar | File referensi | Shell | Fungsi |
 | --- | --- | --- | --- | --- |
 | 1 | Tab Peserta & Respons | `design-stitch/peserta.html` | mobile_tab | Lihat siapa sudah/masih belum voting, breakdown 3 state, colek via WA |
-| 2 | Salin Template & Rekap WA | *(Stitch, belum disimpan)* | mobile_stack | Siapkan teks pengumuman hasil voting / nudge / final, salin atau kirim langsung ke WA |
-| 3 | Layar Sukses Voting Peserta | *(Stitch, belum disimpan)* | mobile_stack | Konfirmasi setelah peserta submit jawaban + pantauan hasil sementara |
-| 4 | Kunci Tanggal & Pengumuman Final | *(Stitch, belum disimpan)* | mobile_stack | Halaman admin: tetapkan tanggal final, tutup voting, generate banner + ICS |
+| 2 | Salin Template & Rekap WA | `design-stitch/rekap-wa.html` | mobile_stack | Siapkan teks pengumuman hasil voting / nudge / final, salin atau kirim langsung ke WA |
+| 3 | Layar Sukses Voting Peserta | `design-stitch/sukses-voting.html` | mobile_stack | Konfirmasi setelah peserta submit jawaban + pantauan hasil sementara |
+| 4 | Kunci Tanggal & Pengumuman Final | `design-stitch/kunci-tanggal.html` | mobile_stack | Halaman admin: tetapkan tanggal final, tutup voting, generate banner + ICS |
 
-> File HTML layar 2–4 berasal dari output Stitch. Saat dibutuhkan sebagai referensi visual, buka ulang output Stitch atau minta ke owner. File `design-stitch/peserta.html` sudah tersimpan utuh di repo.
+> Semua file HTML di atas sudah tersimpan utuh di repo sebagai prototipe referensi visual.
 
 ## 2. Sistem desain
 
