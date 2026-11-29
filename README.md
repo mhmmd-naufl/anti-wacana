@@ -15,6 +15,8 @@ Web app mobile-first untuk menentukan tanggal acara bersama (bukber, nongkrong, 
 | `Working Agreement & Dev Setup Event Bukber Coordinator.md` | Cara kerja berdua, konvensi, git flow |
 | `Design Brief anti-wacana untuk Stitch.md` | Brief desain untuk Stitch |
 | `DESIGN.md` | Hasil desain dari Stitch (acuan frontend) |
+| `WORKFLOW.md` | Alur kerja: mingguan, harian, deploy, vibe coding |
+| `panduan-git-praktis.md` | Panduan praktis git untuk berdua |
 
 ## Tim
 
