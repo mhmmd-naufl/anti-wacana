@@ -12,5 +12,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "swagger-ui-dist": "^5.36.0"
   }
 }

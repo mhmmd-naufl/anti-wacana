@@ -1,15 +1,30 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { openAPIRouteHandler } from "hono-openapi";
-import type { Hono } from "hono";
+import type { Context, Hono, MiddlewareHandler, Next } from "hono";
 
 /**
  * Setup Swagger UI untuk API anti-wacana.
  *
- * - `/swagger.json` → spec OpenAPI (JSON).
- * - `/swagger`      → Swagger UI (HTML yang load spec dari /swagger.json).
+ * Swagger UI di-serve dari `node_modules/swagger-ui-dist` (sudah terpasang
+ * sebagai dependensi transitif `hono-openapi`), bukan dari CDN — jadi
+ * tidak butuh internet dan bebas masalah CSP / CORS.
  *
- * Dua-duanya di-hide dari dokumentasi (tidak perlu didokumentasikan
- * di dokumentasi sendiri).
+ * URL:
+ *   /swagger            → Swagger UI (HTML)
+ *   /swagger.json       → spec OpenAPI (JSON)
+ *   /swagger/assets/*   → CSS/JS Swagger UI (static assets dari node_modules)
  */
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+/** Cari folder swagger-ui-dist (di node_modules workspace root). */
+function swaggerDistDir(): string {
+  return path.resolve(__dirname, "../../../node_modules/swagger-ui-dist");
+}
+
+const SWAGGER_DIST = swaggerDistDir();
 
 const SWAGGER_UI_HTML = `
 <!DOCTYPE html>
@@ -17,19 +32,14 @@ const SWAGGER_UI_HTML = `
 <head>
   <meta charset="utf-8" />
   <title>anti-wacana API — Swagger UI</title>
-  <style>
-    html { box-sizing: border-box; overflow: scroll; }
-    body { margin: 0; padding: 0; }
-    #swagger-ui_container { max-width: 100%; }
-    .swagger-ui .info { margin-bottom: 24px; }
-  </style>
-  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui.css" />
+  <link rel="stylesheet" href="/swagger/assets/swagger-ui.css" />
 </head>
 <body>
   <div id="swagger-ui"></div>
-  <script src="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
+  <script src="/swagger/assets/swagger-ui-bundle.js"></script>
+  <script src="/swagger/assets/swagger-ui-standalone-preset.js"></script>
   <script>
-    const ui = window.ui = SwaggerUIBundle({
+    window.ui = SwaggerUIBundle({
       url: "/swagger.json",
       dom_id: "#swagger-ui",
       deepLinking: true,
@@ -40,8 +50,33 @@ const SWAGGER_UI_HTML = `
 </body>
 </html>`;
 
+const ASSET_CONTENT_TYPES: Record<string, string> = {
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".map": "application/json; charset=utf-8",
+};
+
+/** CORS permissive untuk endpoint Swagger (bisa diakses dari mana saja). */
+function permissiveCORS(): MiddlewareHandler {
+  return async (c: Context, next: Next) => {
+    c.header("Access-Control-Allow-Origin", "*");
+    c.header("Access-Control-Allow-Methods", "GET, OPTIONS");
+    c.header("Access-Control-Allow-Headers", "*");
+    if (c.req.method === "OPTIONS") {
+      return c.body(null, 204);
+    }
+    await next();
+  };
+}
+
 export function setupSwagger(app: Hono) {
-  // Handler yang generate spec OpenAPI dari semua route yang terdaftar.
+  // CORS permissive untuk /swagger & /swagger.json.
+  app.use("/swagger", permissiveCORS());
+  app.use("/swagger.json", permissiveCORS());
+
+  // Spec OpenAPI.
   app.get(
     "/swagger.json",
     openAPIRouteHandler(app, {
@@ -84,9 +119,28 @@ export function setupSwagger(app: Hono) {
     }),
   );
 
-  // Swagger UI HTML.
+  // HTML Swagger UI.
   app.get("/swagger", (c) => {
     c.header("Content-Type", "text/html; charset=utf-8");
     return c.body(SWAGGER_UI_HTML);
+  });
+
+  // Static assets (CSS/JS) dari node_modules/swagger-ui-dist.
+  app.get("/swagger/assets/:file", async (c) => {
+    const file = c.req.param("file");
+    if (!file || file.includes("..") || file.includes("/")) {
+      return c.text("Not found", 404);
+    }
+    const filePath = path.join(SWAGGER_DIST, file);
+    try {
+      const content = await readFile(filePath);
+      const ext = path.extname(file);
+      const contentType = ASSET_CONTENT_TYPES[ext] ?? "application/octet-stream";
+      c.header("Content-Type", contentType);
+      c.header("Cache-Control", "public, max-age=3600");
+      return c.body(content);
+    } catch {
+      return c.text(`Asset not found: ${file}`, 404);
+    }
   });
 }
