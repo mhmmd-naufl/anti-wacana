@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="shell-type" content="mobile_tab"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+<style>
+@layer base {
+  html, body { width: 100%; margin: 0; padding: 0; background-color: #f8f9ff; }
+  body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  main > :first-child { margin-top: 0 !important; }
+  main > :last-child { margin-bottom: 0 !important; }
+}
+::-webkit-scrollbar { display: none; }
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "tertiary-fixed-dim": "#b9c7e0",
+        "surface-dim": "#cbdbf5",
+        "outline-variant": "#bdc9c6",
+        "primary-fixed-dim": "#80d5cb",
+        "surface-tint": "#006a63",
+        "on-surface-variant": "#3e4947",
+        "surface-container-high": "#dce9ff",
+        "on-primary-container": "#a3faef",
+        "outline": "#6e7977",
+        "surface-container-lowest": "#ffffff",
+        "surface-bright": "#f8f9ff",
+        "on-primary-fixed-variant": "#00504a",
+        "secondary-container": "#97f5cc",
+        "primary": "#005c55",
+        "on-secondary-fixed-variant": "#00513a",
+        "error": "#ba1a1a",
+        "secondary-fixed-dim": "#7bd8b1",
+        "on-error-container": "#93000a",
+        "inverse-primary": "#80d5cb",
+        "inverse-on-surface": "#eaf1ff",
+        "on-background": "#0b1c30",
+        "on-secondary-fixed": "#002115",
+        "on-tertiary-fixed-variant": "#3a485c",
+        "surface-variant": "#d3e4fe",
+        "surface-container-low": "#eff4ff",
+        "on-tertiary-fixed": "#0d1c2f",
+        "on-tertiary": "#ffffff",
+        "inverse-surface": "#213145",
+        "on-secondary": "#ffffff",
+        "secondary-fixed": "#97f5cc",
+        "on-primary-fixed": "#00201d",
+        "on-secondary-container": "#007353",
+        "tertiary-fixed": "#d5e3fd",
+        "surface-container": "#e5eeff",
+        "background": "#f8f9ff",
+        "secondary": "#006c4e",
+        "primary-container": "#0f766e",
+        "on-tertiary-container": "#dfeaff",
+        "tertiary": "#445267",
+        "tertiary-container": "#5c6a80",
+        "primary-fixed": "#9cf2e8",
+        "surface": "#f8f9ff",
+        "surface-container-highest": "#d3e4fe",
+        "on-primary": "#ffffff",
+        "error-container": "#ffdad6",
+        "on-error": "#ffffff",
+        "on-surface": "#0b1c30"
+      },
+      borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+      spacing: {
+        "space-xl": "2rem", "space-md": "0.875rem", "space-lg": "1.25rem",
+        "gutter-sm": "0.75rem", "margin-md": "1.5rem", "gutter": "1rem",
+        "space-xs": "0.25rem", "space-sm": "0.5rem", "margin": "1.25rem"
+      },
+      fontFamily: {
+        "display-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"],
+        "body-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"],
+        "display-lg-mobile": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"],
+        "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"],
+        "label-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"],
+        "label-lg": ["Plus Jakarta Sans"]
+      },
+      fontSize: {
+        "display-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "700" }],
+        "headline-md": ["22px", { lineHeight: "30px", letterSpacing: "-0.015em", fontWeight: "600" }],
+        "body-sm": ["12px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "400" }],
+        "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "600" }],
+        "display-lg-mobile": ["30px", { lineHeight: "38px", letterSpacing: "-0.025em", fontWeight: "700" }],
+        "headline-sm": ["18px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "600" }],
+        "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "500" }],
+        "body-md": ["14px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "400" }],
+        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "600" }],
+        "body-lg": ["16px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "400" }],
+        "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "-0.005em", fontWeight: "600" }]
+      }
+    }
+  }
+};
+</script>
+</head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen">
+
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+  <div class="h-16 px-margin flex items-center justify-between">
+    <div class="flex items-center gap-space-sm">
+      <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-on-primary text-[20px]">event_available</span>
+      </div>
+      <h1 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1">Tab Peserta</h1>
+    </div>
+    <div class="flex items-center gap-space-xs">
+      <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface">
+  <div class="flex flex-col w-full pb-8">
+
+    <!-- Event Context Bar & View Switcher -->
+    <div class="px-margin pt-4 pb-2">
+      <div class="flex items-center justify-between gap-space-xs">
+        <div class="min-w-0">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold mb-1">
+            <span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+            Ramadhan 1445 H
+          </span>
+          <h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Bukber Akbar SMA 28</h2>
+        </div>
+        <div class="shrink-0 flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container text-primary">
+          <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+        </div>
+      </div>
+      <!-- Segmented Control (Heatmap vs Peserta) -->
+      <div class="mt-3 p-1 rounded-xl bg-surface-container-high flex items-center gap-1">
+        <button class="flex-1 py-1.5 px-3 rounded-lg text-on-surface-variant font-label-md text-label-md text-center transition-all flex items-center justify-center gap-1.5 hover:text-on-surface" type="button">
+          <span class="material-symbols-outlined text-[16px]">grid_view</span>
+          Heatmap Tanggal
+        </button>
+        <button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md font-semibold text-center shadow-sm flex items-center justify-center gap-1.5" type="button">
+          <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+          Peserta (14/20)
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="px-margin mt-3 space-y-2.5">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+        <input class="w-full h-11 pl-10 pr-9 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-low shadow-sm" id="search-input" placeholder="Cari nama teman atau catatan..." type="text"/>
+        <button class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface" id="clear-search">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+      <!-- Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1" id="filter-bar">
+        <button class="filter-chip shrink-0 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold transition-all" data-filter="all">Semua (14)</button>
+        <button class="filter-chip shrink-0 px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-medium hover:bg-surface-container-high transition-all" data-filter="ready">Bisa Semua (4)</button>
+        <button class="filter-chip shrink-0 px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-medium hover:bg-surface-container-high transition-all" data-filter="kendala">Ada Kendala (10)</button>
+        <button class="filter-chip shrink-0 px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-medium hover:bg-surface-container-high transition-all flex items-center gap-1" data-filter="catatan">
+          <span class="material-symbols-outlined text-[14px]">chat_bubble_outline</span>
+          Ada Catatan
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Participant Feed -->
+    <div class="px-margin mt-4 space-y-3" id="participant-list">
+
+      <!-- 1. Naufal (Host) -->
+      <div class="participant-card rounded-2xl bg-surface-container-lowest p-4 shadow-sm relative overflow-hidden" data-has-note="true" data-status="ready">
+        <div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+        <div class="flex items-start justify-between gap-space-sm pl-1">
+          <div class="flex items-center gap-3">
+            <div class="relative w-11 h-11 rounded-full overflow-hidden shrink-0 bg-primary-fixed flex items-center justify-center">
+              <span class="text-[18px] font-bold text-on-primary-fixed">N</span>
+              <span class="absolute -bottom-1 -right-1 bg-primary text-on-primary text-[10px] font-bold px-1.5 py-0.2 rounded-full border-2 border-surface-container-lowest">★</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-headline-sm text-[15px] font-semibold text-on-surface">Naufal</span>
+                <span class="px-1.5 py-0.5 rounded bg-primary text-on-primary font-label-sm text-[10px] font-bold uppercase tracking-wider">Host</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Pembuat Acara</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">
+              <span class="material-symbols-outlined text-[14px]">check_circle</span>
+              6 / 6 Bisa
+            </span>
+          </div>
+        </div>
+        <!-- Quick Slot Availability Micro-Matrix -->
+        <div class="mt-3 pl-1 grid grid-cols-6 gap-1">
+          <div class="h-6 rounded bg-secondary-container/80 flex items-center justify-center text-[10px] font-semibold text-on-secondary-container" title="22 Mar">22</div>
+          <div class="h-6 rounded bg-secondary-container/80 flex items-center justify-center text-[10px] font-semibold text-on-secondary-container" title="23 Mar">23</div>
+          <div class="h-6 rounded bg-secondary-container/80 flex items-center justify-center text-[10px] font-semibold text-on-secondary-container" title="28 Mar">28</div>
+          <div class="h-6 rounded bg-secondary-container/80 flex items-center justify-center text-[10px] font-semibold text-on-secondary-container" title="29 Mar">29</div>
+          <div class="h-6 rounded bg-secondary-container/80 flex items-center justify-center text-[10px] font-semibold text-on-secondary-container" title="30 Mar">30</div>
+          <div class="h-6 rounded bg-secondary-container/80 flex items-center justify-center text-[10px] font-semibold text-on-secondary-container" title="31 Mar">31</div>
+        </div>
+        <!-- Note -->
+        <div class="mt-2.5 pl-1 flex items-start gap-2 p-2 rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">
+          <span class="material-symbols-outlined text-primary text-[16px] shrink-0 mt-0.5">comment</span>
+          <span class="italic text-on-surface font-medium">"Gas Tebet bebas jam berapa aja, warkop / resto hayuk!"</span>
+        </div>
+      </div>
+
+      <!-- 2. Dimas Aditya (Kamu) -->
+      <div class="participant-card rounded-2xl bg-surface-container-lowest p-4 shadow-sm relative overflow-hidden" data-has-note="true" data-status="kendala">
+        <div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+        <div class="flex items-start justify-between gap-space-sm pl-1">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full overflow-hidden shrink-0 bg-secondary-fixed flex items-center justify-center">
+              <span class="text-[18px] font-bold text-on-secondary-fixed">DA</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-headline-sm text-[15px] font-semibold text-on-surface">Dimas Aditya</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-[10px] font-semibold">Kamu</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-secondary font-medium">Respons terkirim 2j lalu</p>
+            </div>
+          </div>
+          <button class="px-3 py-1 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" type="button">
+            <span class="material-symbols-outlined text-[14px]">edit</span>
+            Ubah
+          </button>
+        </div>
+        <!-- Breakdown Counts -->
+        <div class="mt-3 pl-1 flex items-center gap-1.5">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-semibold">
+            <span class="material-symbols-outlined text-[13px]">check</span> 4 Bisa
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-[11px] font-semibold">
+            <span class="material-symbols-outlined text-[13px]">schedule</span> 1 Mungkin
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-error-container text-on-error-container font-label-sm text-[11px] font-semibold">
+            <span class="material-symbols-outlined text-[13px]">close</span> 1 Nggak
+          </span>
+        </div>
+        <!-- Note -->
+        <div class="mt-2.5 pl-1 flex items-start gap-2 p-2 rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">
+          <span class="material-symbols-outlined text-secondary text-[16px] shrink-0 mt-0.5">chat_bubble</span>
+          <span>"Bisa kalau di atas jam 7 malam ya, kantor rada ketat pas closing."</span>
+        </div>
+      </div>
+
+      <!-- 3. Gilang Ramadhan -->
+      <div class="participant-card rounded-2xl bg-surface-container-lowest p-4 shadow-sm" data-has-note="true" data-status="kendala">
+        <div class="flex items-start justify-between gap-space-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full shrink-0 bg-surface-container-high flex items-center justify-center text-primary font-headline-sm text-sm font-bold">GR</div>
+            <div>
+              <span class="font-headline-sm text-[15px] font-semibold text-on-surface">Gilang Ramadhan</span>
+              <div class="flex items-center gap-1 mt-0.5">
+                <span class="text-on-surface-variant font-label-sm text-[11px]">2 Bisa • 3 Mungkin • 1 Nggak</span>
+              </div>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-surface-container text-tertiary font-label-sm text-[11px] font-medium">Kondisional</span>
+        </div>
+        <!-- Mini breakdown list -->
+        <div class="mt-2.5 space-y-1 bg-surface-container-low/70 p-2.5 rounded-xl font-body-sm text-body-sm">
+          <div class="flex items-center justify-between text-on-surface-variant">
+            <span class="flex items-center gap-1 text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Sab, 29 Mar</span>
+            <span class="text-secondary font-medium text-[11px]">Fix Bisa</span>
+          </div>
+          <div class="flex items-center justify-between text-on-surface-variant">
+            <span class="flex items-center gap-1 text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Jum, 28 Mar</span>
+            <span class="text-on-surface-variant italic text-[11px]">"Kalau gak lembur sprint review"</span>
+          </div>
+          <div class="flex items-center justify-between text-on-surface-variant">
+            <span class="flex items-center gap-1 text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-error"></span> Sab, 22 Mar</span>
+            <span class="text-error font-medium text-[11px]">"Ada piket kantor"</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Tari Anindya -->
+      <div class="participant-card rounded-2xl bg-surface-container-lowest p-4 shadow-sm" data-has-note="true" data-status="kendala">
+        <div class="flex items-start justify-between gap-space-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full shrink-0 bg-primary-fixed-dim flex items-center justify-center text-on-primary-fixed-variant font-headline-sm text-sm font-bold">TA</div>
+            <div>
+              <span class="font-headline-sm text-[15px] font-semibold text-on-surface">Tari Anindya</span>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="inline-flex items-center px-1.5 py-0.2 rounded bg-secondary-container text-on-secondary-container text-[10px] font-semibold">1 Bisa</span>
+                <span class="inline-flex items-center px-1.5 py-0.2 rounded bg-error-container text-on-error-container text-[10px] font-semibold">5 Nggak</span>
+              </div>
+            </div>
+          </div>
+          <span class="text-on-surface-variant font-label-sm text-label-sm">Minggu 30 OK</span>
+        </div>
+        <div class="mt-2.5 flex items-start gap-2 p-2 rounded-xl bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">
+          <span class="material-symbols-outlined text-outline text-[16px] shrink-0 mt-0.5">info</span>
+          <span>"Weekend awal April ada acara keluarga besar di Bandung, cuma bisa di tgl 30 Mar."</span>
+        </div>
+      </div>
+
+      <!-- Compact Quick Attendance Grid for 10 Other Participants -->
+      <div class="rounded-2xl bg-surface-container-lowest p-4 shadow-sm">
+        <div class="flex items-center justify-between pb-2 mb-2">
+          <h3 class="font-label-lg text-label-lg text-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-primary text-[18px]">group</span>
+            Peserta Lainnya (10)
+          </h3>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Ketersediaan</span>
+        </div>
+        <div class="divide-y divide-surface-container-high/40">
+          <div class="py-2.5 flex items-center justify-between participant-compact" data-name="Sarah">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-xs text-primary">S</div>
+              <div>
+                <p class="font-headline-sm text-[13px] font-semibold text-on-surface">Sarah Paramitha</p>
+                <p class="font-body-sm text-[11px] text-on-surface-variant">Preferensi: Jaksel</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">6 Bisa (All-in)</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between participant-compact" data-name="Rian">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-bold text-xs text-tertiary">R</div>
+              <div>
+                <p class="font-headline-sm text-[13px] font-semibold text-on-surface">Rian Pratama</p>
+                <p class="font-body-sm text-[11px] text-on-surface-variant">Weekend only</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[11px] font-medium">4 Bisa, 2 Nggak</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between participant-compact" data-name="Fikri">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-xs text-on-primary-fixed">F</div>
+              <div>
+                <p class="font-headline-sm text-[13px] font-semibold text-on-surface">Fikri Alamsyah</p>
+                <p class="font-body-sm text-[11px] text-on-surface-variant">Fleksibel</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">5 Bisa, 1 Mungkin</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between participant-compact" data-name="Alya">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-xs text-primary">A</div>
+              <div>
+                <p class="font-headline-sm text-[13px] font-semibold text-on-surface">Alya Putri</p>
+                <p class="font-body-sm text-[11px] text-on-surface-variant">Siap jemput di Tebet</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">6 Bisa (All-in)</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between participant-compact" data-name="Kevin">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-bold text-xs text-on-surface-variant">K</div>
+              <div>
+                <p class="font-headline-sm text-[13px] font-semibold text-on-surface">Kevin Sanjaya</p>
+                <p class="font-body-sm text-[11px] text-on-surface-variant">Cuma weekday</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[11px] font-medium">3 Bisa, 3 Nggak</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between participant-compact" data-name="Dinda">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-xs text-on-secondary-fixed">D</div>
+              <div>
+                <p class="font-headline-sm text-[13px] font-semibold text-on-surface">Dinda Larasati</p>
+                <p class="font-body-sm text-[11px] text-on-surface-variant">Ngikut suara terbanyak</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">5 Bisa, 1 Nggak</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between participant-compact" data-name="Budi">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-xs text-primary">B</div>
+              <div>
+                <p class="font-headline-sm text-[13px] font-semibold text-on-surface">Budi Santoso</p>
+                <p class="font-body-sm text-[11px] text-on-surface-variant">Aman</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">6 Bisa (All-in)</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between participant-compact" data-name="Putri">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center font-bold text-xs text-tertiary">P</div>
+              <div>
+                <p class="font-headline-sm text-[13px] font-semibold text-on-surface">Putri Wulandari</p>
+                <p class="font-body-sm text-[11px] text-on-surface-variant">Luar kota s/d 25 Mar</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[11px] font-medium">3 Bisa, 3 Nggak</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between participant-compact" data-name="Reza">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-xs text-primary">R</div>
+              <div>
+                <p class="font-headline-sm text-[13px] font-semibold text-on-surface">Reza Fachri</p>
+                <p class="font-body-sm text-[11px] text-on-surface-variant">Siap bantu koordinir</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">4 Bisa, 2 Mungkin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section: Belum Mengisi (6 Orang) -->
+    <div class="px-margin mt-5">
+      <div class="rounded-2xl bg-surface-container-lowest p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-headline-sm text-[15px] font-semibold text-on-surface">Belum Isi Voting</h3>
+              <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-[11px] font-bold">6 Teman</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Yuk diingetin biar tanggal segera terkunci!</p>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-outline">
+            <span class="material-symbols-outlined text-[18px]">notifications_paused</span>
+          </div>
+        </div>
+        <!-- Avatar list initials -->
+        <div class="mt-4 grid grid-cols-6 gap-2 text-center">
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-headline-sm text-xs font-semibold shadow-xs">EK</div>
+            <span class="font-label-sm text-[11px] text-on-surface-variant mt-1 truncate w-full">Eko</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-headline-sm text-xs font-semibold shadow-xs">FN</div>
+            <span class="font-label-sm text-[11px] text-on-surface-variant mt-1 truncate w-full">Fani</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-headline-sm text-xs font-semibold shadow-xs">HN</div>
+            <span class="font-label-sm text-[11px] text-on-surface-variant mt-1 truncate w-full">Hana</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-headline-sm text-xs font-semibold shadow-xs">IN</div>
+            <span class="font-label-sm text-[11px] text-on-surface-variant mt-1 truncate w-full">Indra</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-headline-sm text-xs font-semibold shadow-xs">JK</div>
+            <span class="font-label-sm text-[11px] text-on-surface-variant mt-1 truncate w-full">Joko</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-headline-sm text-xs font-semibold shadow-xs">ND</div>
+            <span class="font-label-sm text-[11px] text-on-surface-variant mt-1 truncate w-full">Nadia</span>
+          </div>
+        </div>
+        <!-- Quick WA Nudge Action -->
+        <div class="mt-4 pt-3 flex items-center justify-between">
+          <span class="font-body-sm text-[12px] text-on-surface-variant flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px] text-secondary">mark_chat_unread</span>
+            Format template WA siap kirim
+          </span>
+          <button class="h-10 px-3.5 rounded-xl bg-secondary text-on-secondary font-label-sm text-label-sm font-semibold hover:bg-secondary/90 transition-all flex items-center gap-1.5 active:scale-[0.98] shadow-sm" id="btn-nudge-wa" type="button">
+            <span class="material-symbols-outlined text-[17px]">send</span>
+            Colek di WA
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp Nudge Toast -->
+    <div class="fixed bottom-20 left-4 right-4 z-40 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="nudge-toast">
+      <div class="p-3.5 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-secondary-fixed text-[20px]">mark_chat_read</span>
+          <span class="font-body-sm text-body-sm">Pesan pengingat siap disalin ke grup WhatsApp!</span>
+        </div>
+        <button class="text-inverse-on-surface hover:text-white" id="close-toast">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/85 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]">
+  <div class="h-16 px-gutter flex items-center justify-around">
+    <a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="voting-jadwal" href="#">
+      <span class="material-symbols-outlined text-[24px]">how_to_vote</span>
+      <span class="font-label-sm text-label-sm">Vote</span>
+    </a>
+    <a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-space-xs transition-colors text-primary font-bold" data-path="tab-peserta" href="#">
+      <span class="material-symbols-outlined text-[24px]">group</span>
+      <span class="font-label-sm text-label-sm">Peserta</span>
+    </a>
+    <a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="rekap-whatsapp" href="#">
+      <span class="material-symbols-outlined text-[24px]">chat</span>
+      <span class="font-label-sm text-label-sm">Rekap WA</span>
+    </a>
+    <a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="finalisasi-acara" href="#">
+      <span class="material-symbols-outlined text-[24px]">lock_clock</span>
+      <span class="font-label-sm text-label-sm">Kunci</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+(function() {
+  const filterButtons = document.querySelectorAll('.filter-chip');
+  const participantCards = document.querySelectorAll('.participant-card');
+  const compactList = document.querySelector('.participant-compact')?.parentElement;
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+        b.classList.add('bg-surface-container', 'text-on-surface-variant', 'font-medium');
+      });
+      btn.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+      btn.classList.remove('bg-surface-container', 'text-on-surface-variant', 'font-medium');
+      const filter = btn.getAttribute('data-filter');
+      participantCards.forEach(card => {
+        const status = card.getAttribute('data-status');
+        const hasNote = card.getAttribute('data-has-note') === 'true';
+        if (filter === 'all') {
+          card.style.display = 'block';
+          if (compactList) compactList.parentElement.style.display = 'block';
+        } else if (filter === 'ready') {
+          card.style.display = status === 'ready' ? 'block' : 'none';
+          if (compactList) compactList.parentElement.style.display = 'none';
+        } else if (filter === 'kendala') {
+          card.style.display = status === 'kendala' ? 'block' : 'none';
+          if (compactList) compactList.parentElement.style.display = 'none';
+        } else if (filter === 'catatan') {
+          card.style.display = hasNote ? 'block' : 'none';
+          if (compactList) compactList.parentElement.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  const searchInput = document.getElementById('search-input');
+  const clearSearch = document.getElementById('clear-search');
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+    clearSearch.classList.toggle('hidden', query.length === 0);
+    participantCards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(query) ? 'block' : 'none';
+    });
+    const compactItems = document.querySelectorAll('.participant-compact');
+    let visibleCompact = 0;
+    compactItems.forEach(item => {
+      const name = (item.getAttribute('data-name') || '').toLowerCase();
+      const text = item.textContent.toLowerCase();
+      if (name.includes(query) || text.includes(query)) {
+        item.style.display = 'flex';
+        visibleCompact++;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+    if (compactList) compactList.parentElement.style.display = visibleCompact > 0 ? 'block' : 'none';
+  });
+
+  clearSearch.addEventListener('click', () => {
+    searchInput.value = '';
+    clearSearch.classList.add('hidden');
+    searchInput.dispatchEvent(new Event('input'));
+  });
+
+  const nudgeBtn = document.getElementById('btn-nudge-wa');
+  const nudgeToast = document.getElementById('nudge-toast');
+  const closeToast = document.getElementById('close-toast');
+  nudgeBtn.addEventListener('click', () => {
+    nudgeToast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+    nudgeToast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      nudgeToast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      nudgeToast.classList.remove('translate-y-0', 'opacity-100');
+    }, 4000);
+  });
+  closeToast.addEventListener('click', () => {
+    nudgeToast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+    nudgeToast.classList.remove('translate-y-0', 'opacity-100');
+  });
+})();
+</script>
+
+</body>
+</html>

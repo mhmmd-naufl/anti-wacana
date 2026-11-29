@@ -20,6 +20,7 @@ anti-wacana = web app mobile-first untuk menentukan tanggal acara bersama (bukbe
 | `panduan-git-praktis.md` | Panduan praktis git untuk berdua, langkah per langkah |
 | `Design Brief anti-wacana untuk Stitch.md` | Brief desain yang diberikan ke Stitch |
 | `DESIGN.md` | Hasil desain dari Stitch (output) — acuan untuk implementasi frontend |
+| `design-stitch/peserta.html` | Prototipe HTML Tab Peserta & Respons dari Stitch |
 
 Jika dokumen bertentangan dengan kode, **PRD.md dan kontrak API menang** — lalu update dokumen lain, bukan sebaliknya.
 
