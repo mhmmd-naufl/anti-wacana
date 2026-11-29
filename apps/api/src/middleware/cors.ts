@@ -25,7 +25,10 @@ export const corsMiddleware: MiddlewareHandler = async (c: Context<Env, string, 
     c.header("Access-Control-Max-Age", "86400");
   }
   if (c.req.method === "OPTIONS") {
+    // Preflight: balas 204 langsung, tidak perlu lanjut ke route.
     return c.body(null, 204);
   }
+  // Non-CORS request atau request dengan origin yang tidak terdaftar:
+  // tidak ada response header CORS, lanjut ke handler berikutnya.
   await next();
 };

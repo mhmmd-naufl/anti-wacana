@@ -21,11 +21,17 @@ export interface ApiErrorBody {
   details?: Record<string, unknown>;
 }
 
-/** Membina body error standar sesuai kontrak. */
+/**
+ * Buat body error standar sesuai format kontrak:
+ *
+ *   { "error": { "code": "EVENT_CLOSED", "message": "...", "details": {} } }
+ *
+ * Dipakai di `error.ts` untuk membangun response JSON.
+ */
 export function apiError(
   code: ApiErrorCode,
   message: string,
   details?: Record<string, unknown>,
-): ApiErrorBody {
-  return { code, message, details: details ?? {} };
+): { error: ApiErrorBody } {
+  return { error: { code, message, details: details ?? {} } };
 }

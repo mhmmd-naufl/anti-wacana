@@ -36,21 +36,31 @@ disebar ke file lain. Sesuai aturan AGENTS.md.
   README.md             update menyusul saat frontend sudah ada
 ```
 
-### Endpoint yang sudah berjalan
+### Backend skeleton
 
 - `GET /health` → `{ "ok": true }`
+- `POST /api/v1/events` (TODO: BE-3)
+- `GET /api/v1/events/{slug}` (TODO: BE-4)
+- `POST /api/v1/events/{slug}/participants` (TODO: BE-5)
+- `GET /api/v1/events/{slug}/participants/me` (TODO: BE-6)
+- `PUT /api/v1/events/{slug}/participants/me` (TODO: BE-6)
+- `GET /api/v1/events/{slug}/results` (TODO: BE-7)
+- `POST /api/v1/events/{slug}/close` (TODO: BE-9)
+- `POST /api/v1/events/{slug}/reopen` (TODO: BE-9)
+- `POST /api/v1/events/{slug}/finalize` (TODO: BE-9)
 
-### Endpoint yang masih TODO (lihat roadmap BE)
+## Struktur backend (`apps/api/src`)
 
-- BE-2: stub semua endpoint dengan contoh response dari kontrak.
-- BE-3: `POST /events` (slug, token admin, validasi, rate limit).
-- BE-4: `GET /events/{slug}`.
-- BE-5: `POST /events/{slug}/participants`.
-- BE-6: `GET` & `PUT /events/{slug}/participants/me`.
-- BE-7: `GET /events/{slug}/results` (logika tanggal terbaik).
-- BE-8: mode sembunyi di results (penyaringan server).
-- BE-9: `close`, `reopen`, `finalize` (admin).
-- BE-10: rate limiting, CORS, format error konsisten (sudah mulai:
-  middleware CORS + errorHandler ada, rate limit per IP belum).
-- BE-11: OG preview.
-- BE-12: job harian hapus event kadaluarsa.
+| Path | Isi |
+| --- | --- |
+| `index.ts` | App Hono, mount middleware & route, `serve()` |
+| `health.ts` | `GET /health` (tanpa DB) |
+| `config.ts` | Konstanta aturan bisnis terpusat |
+| `db/schema.ts` | Skema Drizzle (4 tabel + 2 enum) |
+| `db/client.ts` | Proxy `db` & `pool` (lazy init, cold-start friendly) |
+| `middleware/cors.ts` | CORS dari `ALLOWED_ORIGIN` |
+| `middleware/error.ts` | `ApiError` + global error handler (format kontrak) |
+| `types/api.ts` | Tipe request/response sesuai kontrak |
+| `types/error.ts` | Kode error API |
+| `utils/token.ts` | Generate, hash, perbandingan timing-safe |
+| `utils/slug.ts` | Generate slug acak 10 karakter |

@@ -34,10 +34,8 @@ export class ApiError extends Error {
 export function errorHandler(app: Hono) {
   app.onError((err: Error, c: Context) => {
     if (err instanceof ApiError) {
-      const body: ApiErrorResponse = {
-        error: apiError(err.code, err.message, err.details),
-      };
-      return c.json(body, err.status as 200 | 201 | 400 | 401 | 403 | 404 | 409 | 429 | 500);
+      const body: ApiErrorResponse = apiError(err.code, err.message, err.details);
+      return c.json(body, { status: err.status as 400 | 401 | 403 | 404 | 409 | 429 | 500 });
     }
     console.error("Uncaught error:", err);
     const body: ApiErrorResponse = {
