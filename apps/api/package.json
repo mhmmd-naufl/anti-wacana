@@ -12,14 +12,13 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
-    "typecheck": "tsc --noEmit",
-    "db:push": "drizzle-kit push",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@hono/node-server": "^1.14.0",
     "drizzle-orm": "^0.38.0",
     "hono": "^4.6.0",
+    "hono-openapi": "^1.6.0",
     "pg": "^8.13.0"
   },
   "devDependencies": {

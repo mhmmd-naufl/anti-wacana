@@ -3,6 +3,8 @@ import { Hono } from "hono";
 import { corsMiddleware } from "./middleware/cors.js";
 import { errorHandler } from "./middleware/error.js";
 import { healthRoute } from "./health.js";
+import { eventRoutes } from "./routes/events.js";
+import { setupSwagger } from "./swagger.js";
 
 /**
  * App Hono utama.
@@ -18,10 +20,8 @@ app.use("*", corsMiddleware);
 errorHandler(app);
 
 healthRoute(app);
-
-// TODO(BE-2): stub endpoint sesuai kontrak, supaya frontend bisa mulai.
-// TODO(BE-3): POST /events (slug, token admin, validasi).
-// TODO(BE-4): GET /events/{slug}.
+eventRoutes(app);
+setupSwagger(app);
 
 const port = Number(process.env.PORT ?? 3000);
 console.log(`[api] anti-wacana API listening on :${port}`);

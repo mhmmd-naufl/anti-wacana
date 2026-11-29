@@ -1,3 +1,4 @@
+import { describeRoute } from "hono-openapi";
 import type { Hono } from "hono";
 
 /**
@@ -8,5 +9,12 @@ import type { Hono } from "hono";
  * diterapkan, agar status 200 hanya saat db benar-benar siap.
  */
 export function healthRoute(app: Hono) {
-  app.get("/health", (c) => c.json({ ok: true }, 200));
+  app.get(
+    "/health",
+    describeRoute({
+      summary: "Cek layanan hidup",
+      tags: ["System"],
+    }),
+    (c) => c.json({ ok: true }, 200),
+  );
 }
