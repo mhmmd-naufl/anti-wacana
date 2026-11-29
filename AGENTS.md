@@ -16,6 +16,8 @@ anti-wacana = web app mobile-first untuk menentukan tanggal acara bersama (bukbe
 | `Data Model & API Contract Event Bukber Coordinator.md` | Skema database, kontrak endpoint, kode error |
 | `Roadmap & Task Breakdown Event Bukber Coordinator.md` | Milestone M0-M6, rencana per minggu, titik potong scope |
 | `Working Agreement & Dev Setup Event Bukber Coordinator.md` | Struktur repo, konvensi, git flow, keputusan terbuka |
+| `WORKFLOW.md` | Semua alur kerja: mingguan, harian, deploy, kontrak API, vibe coding |
+| `panduan-git-praktis.md` | Panduan praktis git untuk berdua, langkah per langkah |
 | `Design Brief anti-wacana untuk Stitch.md` | Brief desain yang diberikan ke Stitch |
 | `DESIGN.md` | Hasil desain dari Stitch (output) — acuan untuk implementasi frontend |
 
@@ -69,6 +71,7 @@ Ikuti struktur di `Working Agreement & Dev Setup Event Bukber Coordinator.md`. S
 6. Tidak ada fitur login/akun — jangan menambahkannya.
 7. Kalau tidak yakin dengan keputusan desain, lihat `DESIGN.md` (hasil Stitch); kalau belum ada, tanyakan ke owner, jangan mengarang bebas.
 8. Dokumentasi baru mengikuti konvensi kebab-case; dokumen lama berbahasa Indonesia, tetap bahasa Indonesia.
+9. Ikuti aturan vibe coding di `WORKFLOW.md` bagian 6 — satu task = satu fokus, tidak mengubah kontrak tanpa PR khusus, output AI harus di-review manusia sebelum PR.
 
 ## Yang tidak boleh dilakukan
 
